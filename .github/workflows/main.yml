@@ -1,25 +1,23 @@
-name: Two Job Worklist
+name: Simple Workflow Example
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  job1-build:
+  first-job:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Run build step
-        run: echo "✅ Job 1: Build completed!"
+      - name: Print message
+        run: echo "Hello from the first job!"
 
-  job2-test:
+  second-job:
     runs-on: ubuntu-latest
-    needs: job1-build
+    needs: first-job   # ensures this runs after first-job
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Run test step
-        run: echo "🧪 Job 2: Tests executed!"
+      - name: Print message
+        run: echo "Hello from the second job!"
